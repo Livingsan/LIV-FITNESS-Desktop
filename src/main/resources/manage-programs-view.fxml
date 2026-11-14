@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.gymmanagementapp.ManageProgramsController"
+      stylesheets="@styles.css" style="-fx-background-color: #101418;" prefHeight="700.0" prefWidth="980.0">
+    <padding><Insets bottom="20.0" left="25.0" right="25.0" top="18.0" /></padding>
+
+    <!-- Header & Search Toolbar -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label text="LIV" style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+            <Label text="FITNESS" style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+            <Label text="• PROGRAM CATALOG &amp; MANAGEMENT" style="-fx-font-size: 12px; -fx-font-weight: 800; -fx-text-fill: #A7B0BA; -fx-padding: 0 0 0 8;" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField fx:id="searchField" promptText="🔍 Search programs, trainers, schedules..." prefWidth="300.0" />
+        <Button text="+ Add New Program" onAction="#handleOpenAddProgram" styleClass="btn-primary" style="-fx-font-weight: bold; -fx-padding: 8 16;" />
+    </HBox>
+
+    <!-- Programs Master Table -->
+    <TableView fx:id="programsTable" VBox.vgrow="ALWAYS" prefHeight="380.0">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="75.0" />
+            <TableColumn fx:id="nameColumn" text="Program" prefWidth="160.0" />
+            <TableColumn fx:id="trainerColumn" text="Assigned Trainer" prefWidth="130.0" />
+            <TableColumn fx:id="scheduleColumn" text="Weekly Timetable" prefWidth="250.0" />
+            <TableColumn fx:id="feeColumn" text="Cost/Session (LKR)" prefWidth="120.0" />
+            <TableColumn fx:id="capacityColumn" text="Available / Cap" prefWidth="105.0" />
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="85.0" />
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+        <placeholder><Label text="No programs found. Click '+ Add New Program' to create one." style="-fx-text-fill: #718096;" /></placeholder>
+    </TableView>
+
+    <!-- Selected Program Summary Preview Card -->
+    <VBox spacing="10.0" styleClass="panel-bg">
+        <padding><Insets top="14.0" bottom="14.0" left="18.0" right="18.0" /></padding>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label text="SELECTED PROGRAM PREVIEW:" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+            <Label fx:id="previewTitleLabel" text="Select a program above to view details, edit, or manage slots." style="-fx-text-fill: #F5F7FA; -fx-font-weight: bold;" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="24.0">
+            <Label fx:id="previewTrainerLabel" text="Trainer: —" styleClass="label-secondary" />
+            <Label fx:id="previewFeeLabel" text="Fee: —" styleClass="label-secondary" />
+            <Label fx:id="previewCapacityLabel" text="Capacity: —" styleClass="label-secondary" />
+            <Label fx:id="previewStatusLabel" text="Status: —" styleClass="label-secondary" />
+            <Label fx:id="previewDatesLabel" text="Dates: —" styleClass="label-secondary" />
+        </HBox>
+    </VBox>
+
+    <!-- Action Toolbar -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Button fx:id="editButton" text="✏ Edit Program &amp; Slots" onAction="#handleOpenEditProgram" disable="true" styleClass="btn-primary" style="-fx-padding: 8 18;" />
+        <Button fx:id="deactivateButton" text="Deactivate" onAction="#handleDeactivateProgram" disable="true" styleClass="btn-warning" style="-fx-padding: 8 16;" />
+        <Button fx:id="deleteButton" text="Delete Program" onAction="#handleDeleteProgram" disable="true" styleClass="btn-danger" style="-fx-padding: 8 16;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="messageLabel" text="Ready." style="-fx-text-fill: #16A34A; -fx-font-weight: bold; -fx-font-size: 13px;" />
+        <Button text="← Back to Menu" onAction="#handleBackToMenu" styleClass="btn-secondary" style="-fx-padding: 8 16;" />
+    </HBox>
+</VBox>

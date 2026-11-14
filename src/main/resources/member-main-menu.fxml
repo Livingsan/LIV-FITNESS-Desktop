@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="0.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.gymmanagementapp.MemberMenuController"
+      stylesheets="@styles.css" style="-fx-background-color: #101418;" prefHeight="650.0" prefWidth="950.0">
+
+    <!-- Top Navigation Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #1B2229; -fx-border-color: transparent transparent #2B343D transparent; -fx-border-width: 1px;">
+        <padding><Insets top="14.0" bottom="14.0" left="35.0" right="35.0" /></padding>
+        <HBox alignment="CENTER_LEFT" spacing="6.0">
+            <Label text="LIV" style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+            <Label text="FITNESS" style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+            <Label text="• MEMBER PORTAL" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #A7B0BA; -fx-padding: 0 0 0 8;" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="welcomeLabel" text="Welcome to LIVFitness!" styleClass="label-secondary" />
+        <Button text="Sign Out" onAction="#handleLogout" styleClass="btn-danger" style="-fx-padding: 6 16;" />
+    </HBox>
+
+    <!-- Center Navigation Hub -->
+    <VBox alignment="CENTER" spacing="25.0" VBox.vgrow="ALWAYS">
+        <padding><Insets top="30.0" bottom="30.0" left="40.0" right="40.0" /></padding>
+
+        <VBox alignment="CENTER" spacing="6.0">
+            <Label text="YOUR WORKOUT DASHBOARD" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A; -fx-letter-spacing: 1.5px;" />
+            <Label text="Member Portal" styleClass="heading-title" style="-fx-font-size: 26px;" />
+            <Label text="Access your profile, membership plan, program catalog, and session bookings" styleClass="label-secondary" />
+        </VBox>
+
+        <!-- Menu Action Cards Grid -->
+        <GridPane hgap="18" vgap="18" alignment="CENTER" maxWidth="780.0">
+            <!-- 1. Home / Overview -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="OVERVIEW" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="Home / Info" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="Portal summary and gym guidelines" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="Quick Summary" onAction="#handleHome" styleClass="btn-secondary" maxWidth="Infinity" />
+            </VBox>
+
+            <!-- 2. My Profile -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="IDENTITY" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="My Profile" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="View and update your contact info" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="Open Profile →" onAction="#handleMyProfile" styleClass="btn-primary" maxWidth="Infinity" />
+            </VBox>
+
+            <!-- 3. My Membership -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="SUBSCRIPTION" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="My Membership" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="Check tier, renewal &amp; expiry dates" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="View Plan →" onAction="#handleMyMembership" styleClass="btn-secondary" maxWidth="Infinity" />
+            </VBox>
+
+            <!-- 4. View Programs -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="CATALOG" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="View Programs" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="Active workouts, trainers &amp; schedules" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="Browse Programs →" onAction="#handleViewPrograms" styleClass="btn-secondary" maxWidth="Infinity" />
+            </VBox>
+
+            <!-- 5. My Bookings -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="RESERVATIONS" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="My Bookings" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="Manage sessions &amp; payments" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="My Bookings →" onAction="#handleMyBookings" styleClass="btn-primary" maxWidth="Infinity" />
+            </VBox>
+
+            <!-- 6. Sign Out -->
+            <VBox spacing="10.0" prefWidth="240.0" prefHeight="130.0" styleClass="card-bg" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <padding><Insets top="18.0" bottom="18.0" left="18.0" right="18.0" /></padding>
+                <Label text="SESSION" style="-fx-font-size: 10px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                <Label text="Sign Out" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                <Label text="Securely end your session" style="-fx-font-size: 11px; -fx-text-fill: #A7B0BA;" />
+                <Region VBox.vgrow="ALWAYS" />
+                <Button text="Logout" onAction="#handleLogout" styleClass="btn-danger" maxWidth="Infinity" />
+            </VBox>
+        </GridPane>
+    </VBox>
+</VBox>

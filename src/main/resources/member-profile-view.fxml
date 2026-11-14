@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.gymmanagementapp.MemberProfileController"
+      stylesheets="@styles.css" style="-fx-background-color: #101418;" prefHeight="650.0" prefWidth="950.0">
+    <padding><Insets bottom="20.0" left="25.0" right="25.0" top="20.0" /></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label text="LIV" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+            <Label text="FITNESS" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+            <Label text="• MY PROFILE &amp; MEMBERSHIP" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #A7B0BA; -fx-padding: 0 0 0 8;" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="← Back to Menu" onAction="#handleBackToMenu" styleClass="btn-secondary" />
+    </HBox>
+
+    <Separator />
+
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+        <!-- Left Section: Personal Information -->
+        <VBox spacing="14.0" prefWidth="540.0" HBox.hgrow="ALWAYS" styleClass="panel-bg">
+            <padding><Insets top="20" bottom="20" left="22" right="22" /></padding>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Personal Information" styleClass="heading-subtitle" style="-fx-font-size: 16px;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Editable details" styleClass="label-secondary" />
+            </HBox>
+
+            <GridPane hgap="12" vgap="12">
+                <Label text="Member ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+                <Label fx:id="memberIdLabel" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-text-fill: #B8F34A; -fx-font-weight: bold;" />
+
+                <Label text="Username:" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="label-bold" />
+                <Label fx:id="usernameLabel" text="N/A" GridPane.columnIndex="3" GridPane.rowIndex="0" style="-fx-text-fill: #A7B0BA;" />
+
+                <Label text="Full Name:*" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+                <TextField fx:id="fullNameField" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+
+                <Label text="Gender:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+                <Label fx:id="genderLabel" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #A7B0BA;" />
+
+                <Label text="Age:" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="label-bold" />
+                <TextField fx:id="ageField" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="100.0" />
+
+                <Label text="Contact No:*" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+                <TextField fx:id="contactField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Email Address:*" GridPane.columnIndex="2" GridPane.rowIndex="3" styleClass="label-bold" />
+                <TextField fx:id="emailField" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="label-bold" />
+                <TextField fx:id="addressField" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
+
+                <Label text="Member Since:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="label-bold" />
+                <Label fx:id="joinDateLabel" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-text-fill: #A7B0BA;" />
+            </GridPane>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Save Profile Changes" onAction="#handleSaveProfile" styleClass="btn-primary" />
+            </HBox>
+        </VBox>
+
+        <!-- Right Section: Membership Card -->
+        <VBox spacing="16.0" prefWidth="350.0" styleClass="card-bg" style="-fx-border-color: rgba(184, 243, 74, 0.4);">
+            <padding><Insets top="22" bottom="22" left="22" right="22" /></padding>
+            <Label text="CURRENT MEMBERSHIP PLAN" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A; -fx-letter-spacing: 1px;" />
+
+            <VBox spacing="10.0">
+                <Label text="Plan Tier" styleClass="label-secondary" />
+                <Label fx:id="membershipTypeLabel" text="MONTHLY" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+
+                <Separator />
+
+                <Label text="Subscription Status" styleClass="label-secondary" />
+                <Label fx:id="membershipStatusLabel" text="ACTIVE" style="-fx-font-size: 16px; -fx-font-weight: 900; -fx-text-fill: #16A34A;" />
+
+                <Separator />
+
+                <GridPane vgap="8" hgap="10">
+                    <Label text="Start Date:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-secondary" />
+                    <Label fx:id="startDateLabel" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="label-bold" />
+
+                    <Label text="End / Expiry:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-secondary" />
+                    <Label fx:id="endDateLabel" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="label-bold" />
+
+                    <Label text="Plan Fee:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-secondary" />
+                    <Label fx:id="priceLabel" text="Rs. 0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #B8F34A; -fx-font-weight: bold;" />
+                </GridPane>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+            <Label text="Need a plan upgrade or renewal? Visit reception or speak to our trainer desk."
+                   wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #6C7784; -fx-font-style: italic;" />
+        </VBox>
+    </HBox>
+
+    <Label fx:id="messageLabel" text="Ready." style="-fx-text-fill: #16A34A; -fx-font-weight: bold;" />
+</VBox>

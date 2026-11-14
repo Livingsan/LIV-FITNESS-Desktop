@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="650.0" prefWidth="950.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.gymmanagementapp.MemberController"
+      stylesheets="@styles.css" style="-fx-background-color: #101418;">
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+    </padding>
+
+    <!-- Header & Search -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label text="LIV" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+            <Label text="FITNESS" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+            <Label text="• MEMBER DIRECTORY" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #A7B0BA; -fx-padding: 0 0 0 8;" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField fx:id="searchField" promptText="🔍 Search by name, ID, contact, status..." prefWidth="300.0" />
+    </HBox>
+
+    <!-- Table View -->
+    <TableView fx:id="memberTable" VBox.vgrow="ALWAYS" prefHeight="230.0">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="90.0" text="Member ID" />
+            <TableColumn fx:id="fullNameColumn" prefWidth="150.0" text="Full Name" />
+            <TableColumn fx:id="genderColumn" prefWidth="70.0" text="Gender" />
+            <TableColumn fx:id="contactColumn" prefWidth="110.0" text="Contact" />
+            <TableColumn fx:id="emailColumn" prefWidth="160.0" text="Email" />
+            <TableColumn fx:id="membershipTypeColumn" prefWidth="100.0" text="Membership" />
+            <TableColumn fx:id="endDateColumn" prefWidth="100.0" text="End Date" />
+            <TableColumn fx:id="statusColumn" prefWidth="90.0" text="Status" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <!-- Form Section -->
+    <VBox spacing="10.0" styleClass="panel-bg">
+        <padding><Insets top="14.0" bottom="14.0" left="18.0" right="18.0" /></padding>
+        <Label text="Member Details &amp; Plan Configuration" styleClass="heading-subtitle" style="-fx-font-size: 14px;" />
+
+        <GridPane hgap="12.0" vgap="8.0">
+            <Label text="Full Name:*" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="label-bold" />
+            <TextField fx:id="fullNameField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="e.g. John Silva" />
+
+            <Label text="Gender:" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="label-bold" />
+            <ComboBox fx:id="genderComboBox" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="160.0" />
+
+            <Label text="Contact:*" GridPane.columnIndex="4" GridPane.rowIndex="0" styleClass="label-bold" />
+            <TextField fx:id="contactField" GridPane.columnIndex="5" GridPane.rowIndex="0" promptText="07XXXXXXXX" />
+
+            <Label text="Email:*" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="label-bold" />
+            <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="john@example.com" />
+
+            <Label text="Age:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="label-bold" />
+            <TextField fx:id="ageField" GridPane.columnIndex="3" GridPane.rowIndex="1" promptText="e.g. 28" />
+
+            <Label text="Address:" GridPane.columnIndex="4" GridPane.rowIndex="1" styleClass="label-bold" />
+            <TextField fx:id="addressField" GridPane.columnIndex="5" GridPane.rowIndex="1" promptText="City / Address" />
+
+            <Label text="Plan Type:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="label-bold" />
+            <ChoiceBox fx:id="membershipTypeChoiceBox" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="180.0" />
+
+            <Label text="Start Date:" GridPane.columnIndex="2" GridPane.rowIndex="2" styleClass="label-bold" />
+            <DatePicker fx:id="startDatePicker" GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="160.0" />
+
+            <Label text="End Date:" GridPane.columnIndex="4" GridPane.rowIndex="2" styleClass="label-bold" />
+            <DatePicker fx:id="endDatePicker" GridPane.columnIndex="5" GridPane.rowIndex="2" prefWidth="160.0" />
+
+            <Label text="Fee (LKR):" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="label-bold" />
+            <TextField fx:id="priceField" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="5000.00" />
+
+            <Label text="Status:" GridPane.columnIndex="2" GridPane.rowIndex="3" styleClass="label-bold" />
+            <ChoiceBox fx:id="statusChoiceBox" GridPane.columnIndex="3" GridPane.rowIndex="3" prefWidth="160.0" />
+        </GridPane>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Button mnemonicParsing="false" onAction="#handleAddMember" text="+ Add Member" styleClass="btn-primary" />
+            <Button fx:id="updateButton" mnemonicParsing="false" onAction="#handleUpdateMember" text="Update Member" disable="true" styleClass="btn-secondary" />
+            <Button fx:id="deactivateButton" mnemonicParsing="false" onAction="#handleDeactivateMember" text="Suspend" disable="true" styleClass="btn-warning" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#handleDeleteMember" text="Delete" disable="true" styleClass="btn-danger" />
+            <Button mnemonicParsing="false" onAction="#handleClearForm" text="Clear Form" styleClass="btn-secondary" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#handleBackToMenu" text="← Back to Menu" styleClass="btn-secondary" />
+        </HBox>
+
+        <Label fx:id="statusLabel" text="Ready." style="-fx-text-fill: #16A34A; -fx-font-weight: bold; -fx-font-size: 13px;" />
+    </VBox>
+</VBox>

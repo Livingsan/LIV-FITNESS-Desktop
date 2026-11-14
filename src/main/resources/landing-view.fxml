@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.gymmanagementapp.LandingController"
+            stylesheets="@styles.css" style="-fx-background: #101418; -fx-background-color: #101418; -fx-border-color: transparent;">
+    <content>
+        <VBox alignment="TOP_CENTER" spacing="0.0" style="-fx-background-color: #101418;" prefWidth="980.0">
+            <!-- Navigation Header -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #1B2229; -fx-border-color: transparent transparent #2B343D transparent; -fx-border-width: 1px;">
+                <padding><Insets top="18.0" bottom="18.0" left="40.0" right="40.0" /></padding>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <Label text="LIV" style="-fx-font-size: 26px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+                    <Label text="FITNESS" style="-fx-font-size: 26px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <!-- Action buttons -->
+                <HBox spacing="14.0" alignment="CENTER_RIGHT">
+                    <Button text="Sign In" onAction="#handleLogin" styleClass="btn-secondary" />
+                    <Button text="Get Started" onAction="#handleSignUp" styleClass="btn-primary" />
+                </HBox>
+            </HBox>
+
+            <!-- Hero Section -->
+            <VBox alignment="CENTER" spacing="22.0">
+                <padding><Insets top="60.0" bottom="50.0" left="40.0" right="40.0" /></padding>
+
+                <!-- Tagline Badge -->
+                <Label text="NEXT GENERATION FITNESS MANAGEMENT"
+                       style="-fx-background-color: rgba(184, 243, 74, 0.12); -fx-text-fill: #B8F34A; -fx-font-size: 11px; -fx-font-weight: 800; -fx-padding: 6 16; -fx-background-radius: 20px; -fx-border-color: rgba(184, 243, 74, 0.4); -fx-border-radius: 20px;" />
+
+                <!-- Main Headline -->
+                <VBox alignment="CENTER" spacing="6.0">
+                    <Label text="Train Smarter." styleClass="heading-hero" style="-fx-font-size: 44px; -fx-font-weight: 900;" />
+                    <Label text="Live Stronger." styleClass="heading-hero" style="-fx-font-size: 44px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+                </VBox>
+
+                <!-- Subtitle -->
+                <Label text="A seamless, high-performance desktop platform designed for elite athletes and modern gyms. Manage memberships, book certified trainer programs, and track payments effortlessly."
+                       wrapText="true" maxWidth="680.0" textAlignment="CENTER"
+                       style="-fx-font-size: 15px; -fx-text-fill: #A7B0BA; -fx-line-spacing: 4px;" />
+
+                <!-- Hero CTA Buttons -->
+                <HBox alignment="CENTER" spacing="18.0">
+                    <padding><Insets top="10.0" bottom="10.0" /></padding>
+                    <Button text="Join LIVFitness Now" onAction="#handleSignUp" styleClass="btn-primary" style="-fx-font-size: 15px; -fx-padding: 12 28;" />
+                    <Button text="Explore Programs" onAction="#handleExplorePrograms" styleClass="btn-outline" style="-fx-font-size: 15px; -fx-padding: 11 26;" />
+                </HBox>
+
+                <!-- Stat Highlights Banner -->
+                <HBox alignment="CENTER" spacing="30.0" style="-fx-background-color: #1B2229; -fx-background-radius: 12px; -fx-border-color: #2B343D; -fx-border-radius: 12px; -fx-border-width: 1px;" maxWidth="720.0">
+                    <padding><Insets top="20.0" bottom="20.0" left="30.0" right="30.0" /></padding>
+                    <VBox alignment="CENTER" spacing="3.0">
+                        <Label text="Certified" style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Elite Trainers" style="-fx-font-size: 12px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+                    <Separator orientation="VERTICAL" />
+                    <VBox alignment="CENTER" spacing="3.0">
+                        <Label text="Smart" style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Capacity Control" style="-fx-font-size: 12px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+                    <Separator orientation="VERTICAL" />
+                    <VBox alignment="CENTER" spacing="3.0">
+                        <Label text="Instant" style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Session Booking" style="-fx-font-size: 12px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Feature Cards Section -->
+            <VBox spacing="25.0" alignment="CENTER">
+                <padding><Insets top="30.0" bottom="50.0" left="40.0" right="40.0" /></padding>
+
+                <Label text="CORE FITNESS CAPABILITIES" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #B8F34A; -fx-letter-spacing: 1px;" />
+
+                <HBox spacing="20.0" alignment="CENTER">
+                    <!-- Feature Card 1 -->
+                    <VBox prefWidth="280.0" spacing="14.0" styleClass="card-bg">
+                        <padding><Insets top="26.0" bottom="26.0" left="22.0" right="22.0" /></padding>
+                        <Label text="MEMBERSHIPS" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Flexible Plans" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                        <Label text="Monthly, Quarterly, and Annual memberships with real-time active status tracking and expiration notifications."
+                               wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+
+                    <!-- Feature Card 2 -->
+                    <VBox prefWidth="280.0" spacing="14.0" styleClass="card-bg">
+                        <padding><Insets top="26.0" bottom="26.0" left="22.0" right="22.0" /></padding>
+                        <Label text="TRAINING" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Curated Programs" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                        <Label text="Power Yoga, HIIT, CrossFit, and Strength Conditioning led exclusively by certified trainers with capacity enforcement."
+                               wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+
+                    <!-- Feature Card 3 -->
+                    <VBox prefWidth="280.0" spacing="14.0" styleClass="card-bg">
+                        <padding><Insets top="26.0" bottom="26.0" left="22.0" right="22.0" /></padding>
+                        <Label text="MANAGEMENT" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+                        <Label text="Seamless Bookings" style="-fx-font-size: 18px; -fx-font-weight: 700; -fx-text-fill: #F5F7FA;" />
+                        <Label text="Reserve workout sessions, track payment statuses across Cash, Card, and Bank Transfer, with full ownership security."
+                               wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #A7B0BA;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Footer -->
+            <HBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #0B0E11; -fx-border-color: #1B2229 transparent transparent transparent; -fx-border-width: 1px;">
+                <padding><Insets top="24.0" bottom="24.0" left="40.0" right="40.0" /></padding>
+                <Label text="LIVFitness Desktop Management System" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #B8F34A;" />
+                <Label text="â€¢" style="-fx-text-fill: #4B5563;" />
+                <Label text="Built with JavaFX &amp; FitLife API" style="-fx-font-size: 12px; -fx-text-fill: #6C7784;" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Â© 2026 LIVFitness. All rights reserved." style="-fx-font-size: 12px; -fx-text-fill: #6C7784;" />
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

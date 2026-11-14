@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.gymmanagementapp.ViewProgramsController"
+      stylesheets="@styles.css" style="-fx-background-color: #101418;" prefHeight="650.0" prefWidth="950.0">
+    <padding><Insets bottom="20.0" left="25.0" right="25.0" top="18.0" /></padding>
+
+    <!-- Top Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Label text="LIV" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #B8F34A;" />
+            <Label text="FITNESS" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: #F5F7FA;" />
+            <Label text="• TRAINING PROGRAM CATALOG" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: #A7B0BA; -fx-padding: 0 0 0 8;" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="← Back to Menu" onAction="#handleBackToMenu" styleClass="btn-secondary" />
+    </HBox>
+
+    <!-- Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="panel-bg">
+        <padding><Insets top="12.0" bottom="12.0" left="18.0" right="18.0" /></padding>
+        <Label text="Filter Catalog:" styleClass="label-bold" />
+        <TextField fx:id="searchField" promptText="🔍 Search program name, trainer, or schedule..." prefWidth="380" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label text="Showing active sessions with live available slots" style="-fx-text-fill: #B8F34A; -fx-font-weight: bold; -fx-font-size: 12px;" />
+    </HBox>
+
+    <!-- Programs Table -->
+    <TableView fx:id="programTable" VBox.vgrow="ALWAYS" prefHeight="320">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Program Name" prefWidth="150" />
+            <TableColumn fx:id="trainerColumn" text="Coach / Trainer" prefWidth="120" />
+            <TableColumn fx:id="scheduleColumn" text="Weekly Schedule" prefWidth="260" />
+            <TableColumn fx:id="feeColumn" text="Cost/Session (LKR)" prefWidth="125" />
+            <TableColumn fx:id="capacityColumn" text="Available Slots" prefWidth="110" />
+            <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="155" />
+        </columns>
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+        <placeholder><Label text="No active programs are currently available." style="-fx-text-fill: #718096;" /></placeholder>
+    </TableView>
+
+    <!-- Selected Program Preview & Quick Action Bar -->
+    <VBox spacing="10.0" styleClass="panel-bg">
+        <padding><Insets top="12.0" bottom="12.0" left="18.0" right="18.0" /></padding>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Label text="SELECTED PROGRAM:" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #B8F34A;" />
+            <Label fx:id="previewTitleLabel" text="Select a program to preview timetable and booking options." style="-fx-text-fill: #F5F7FA; -fx-font-weight: bold; -fx-font-size: 13px;" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <Label fx:id="previewTrainerLabel" text="Coach: —" styleClass="label-secondary" />
+            <Label fx:id="previewFeeLabel" text="Fee: —" styleClass="label-secondary" />
+            <Label fx:id="previewScheduleLabel" text="Schedule: —" styleClass="label-secondary" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="viewDetailsButton" text="View Full Timetable Details →" onAction="#handleViewDetails" disable="true" styleClass="btn-secondary" style="-fx-padding: 6 14;" />
+            <Button fx:id="bookButton" text="📅 Book This Class →" onAction="#handleBookSession" disable="true" styleClass="btn-primary" style="-fx-font-weight: bold; -fx-padding: 6 18;" />
+        </HBox>
+    </VBox>
+
+    <!-- Bottom Message Bar -->
+    <HBox alignment="CENTER_LEFT">
+        <Label fx:id="messageLabel" text="Ready." style="-fx-text-fill: #16A34A; -fx-font-weight: bold; -fx-font-size: 12px;" />
+    </HBox>
+</VBox>
